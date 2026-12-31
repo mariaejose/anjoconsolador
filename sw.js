@@ -1,11 +1,12 @@
 /* Service Worker do Anjo Consolador — cache completo e verificado */
 const CACHE_PREFIX = "anjo-consolador-";
-const CACHE = CACHE_PREFIX + "20261208-oracoes-diarias-dies-irae-v19";
+const CACHE = CACHE_PREFIX + "20261231-mana-v20";
 const ASSETS = [
   "./",
   "./desktop-layout.css",
   "./enhancements.js",
   "./escudo-admiravel.pdf",
+  "./alimento-almas-devotas.pdf",
   "./icone-180.png",
   "./icone-192.png",
   "./icone-512.png",
@@ -39,7 +40,7 @@ const ASSETS = [
   "./outfit-latin-ext-600-normal-CWJcPgd7.woff",
   "./pwa.js"
 ];
-const OPTIONAL_ASSETS = ["./alimento-almas-devotas.pdf"];
+const OPTIONAL_ASSETS = [];
 const OFFLINE_FALLBACK = new URL("index.html", self.registration.scope).href;
 self.addEventListener("install", (event) => { event.waitUntil(caches.open(CACHE).then(async (cache) => { await cache.addAll(ASSETS); try { await cache.addAll(OPTIONAL_ASSETS); } catch {} }).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (event) => { event.waitUntil((async () => { const keys = await caches.keys(); await Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE).map((key) => caches.delete(key))); await self.clients.claim(); const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true }); for (const client of windows) client.postMessage({ type: "ANJO_OFFLINE_CACHE_READY", ready: true, cache: CACHE }); })()); });

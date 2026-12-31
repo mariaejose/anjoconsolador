@@ -13,7 +13,7 @@
     ["coroas", "Coroas"], ["almas", "Ofício das Almas"],
     ["oficio", "Ofício da Imaculada"], ["josefino", "Ofício Josefino"],
     ["jose", "São José"], ["via", "Vias-Sacras"], ["santos", "Santos"],
-    ["espirito", "Espírito Santo"], ["senhora", "Nossa Senhora"], ["indul", "Indulgências"],
+    ["espirito", "Espírito Santo"], ["senhora", "Nossa Senhora"], ["indul", "Indulgências"], ["escudo", "Escudo Admirável"], ["alimento", "Maná"],
   ];
 
 

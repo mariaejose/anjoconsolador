@@ -1,11 +1,5 @@
-# Anjo Consolador — publicação no GitHub Pages
+Anjo Consolador V20 — GitHub Pages
 
-**Este pacote já tem `index.html` na raiz.** Para evitar o erro 404, envie os arquivos da raiz extraída diretamente para a raiz do repositório.
-
-1. Extraia o ZIP.
-2. Envie `index.html`, `404.html`, `assets/`, `sw.js`, `pwa.js`, `manifest.webmanifest` e os ícones para a raiz da branch `main`.
-3. Em **Settings → Pages**, escolha **Deploy from a branch**, `main` e `/(root)`.
-4. Aguarde a publicação.
-5. Abra o app com internet uma vez e aguarde **Pronto para usar offline**.
-
-Não envie o ZIP fechado e não deixe `index.html` dentro de uma subpasta. A pasta `codigo-fonte/` é opcional e serve para futuras alterações; ela não é a raiz de publicação.
+Extraia o ZIP. Envie o conteúdo da pasta extraída para a raiz de publicação, preservando os nomes dos arquivos, inclusive os dois PDFs. O index.html deve ficar na raiz. No GitHub Pages, se a publicação for por branch, use main e /(root).
+Após publicar, abra o aplicativo com internet, feche as abas antigas e reabra. Aguarde “Pronto para usar offline”. Confira Maná e Escudo Admirável. Evite limpar os dados do site para manter os favoritos.
+O JavaScript em uso é index-oracoes-20261206-devocionario.js. As versões antigas do repositório foram mantidas e não são carregadas pelo index.html.
