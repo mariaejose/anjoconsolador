@@ -1,48 +1,111 @@
-/* Service Worker do Anjo Consolador — cache completo e verificado */
-const CACHE_PREFIX = "anjo-consolador-";
-const CACHE = CACHE_PREFIX + "20261231-mana-v20";
-const ASSETS = [
-  "./",
-  "./desktop-layout.css",
-  "./enhancements.js",
-  "./escudo-admiravel.pdf",
-  "./alimento-almas-devotas.pdf",
-  "./icone-180.png",
-  "./icone-192.png",
-  "./icone-512.png",
-  "./index-BwNe4oSB.css",
-  "./index-oracoes-20261206-devocionario.js",
-  "./index.html",
-  "./literata-latin-400-italic-BxdXY0No.woff2",
-  "./literata-latin-400-italic-xjtKbHx7.woff",
-  "./literata-latin-400-normal-CLtNJ872.woff2",
-  "./literata-latin-400-normal-CUhpYSl8.woff",
-  "./literata-latin-600-normal-A9sHopYh.woff2",
-  "./literata-latin-600-normal-BFEFPlMO.woff",
-  "./literata-latin-ext-400-italic-B1grLKeg.woff",
-  "./literata-latin-ext-400-italic-DDtG17VM.woff2",
-  "./literata-latin-ext-400-normal-Cs2-p-8d.woff",
-  "./literata-latin-ext-400-normal-D5BsCrMl.woff2",
-  "./literata-latin-ext-600-normal-DYcsrkT4.woff",
-  "./literata-latin-ext-600-normal-iLkdh2tW.woff2",
-  "./manifest.webmanifest",
-  "./outfit-latin-400-normal-BGsTXAXT.woff2",
-  "./outfit-latin-400-normal-DMwTpYkH.woff",
-  "./outfit-latin-500-normal-ClnHRwRh.woff",
-  "./outfit-latin-500-normal-DKnIMDSk.woff2",
-  "./outfit-latin-600-normal-B7SfZ07L.woff2",
-  "./outfit-latin-600-normal-BEfTtDA7.woff",
-  "./outfit-latin-ext-400-normal-5tcqmc2S.woff2",
-  "./outfit-latin-ext-400-normal-DHm7mdGe.woff",
-  "./outfit-latin-ext-500-normal-DrCvqoFD.woff",
-  "./outfit-latin-ext-500-normal-zeox_O30.woff2",
-  "./outfit-latin-ext-600-normal-B85nYjL1.woff2",
-  "./outfit-latin-ext-600-normal-CWJcPgd7.woff",
-  "./pwa.js"
+const CACHE_NAME = 'dom-orione-pwa-v144';
+const APP_BASE = new URL('./', self.registration.scope);
+const INDEX_URL = new URL('index.html', APP_BASE).href;
+const ROOT_URL = APP_BASE.href;
+const MANIFEST_URL = new URL('manifest.webmanifest', APP_BASE).href;
+const OFFLINE_URL = new URL('offline.html', APP_BASE).href;
+const CORE_URLS = [
+  INDEX_URL,
+  MANIFEST_URL,
+  OFFLINE_URL,
+  new URL('icon-192.png', APP_BASE).href,
+  new URL('icon-512.png', APP_BASE).href,
+  
 ];
-const OPTIONAL_ASSETS = [];
-const OFFLINE_FALLBACK = new URL("index.html", self.registration.scope).href;
-self.addEventListener("install", (event) => { event.waitUntil(caches.open(CACHE).then(async (cache) => { await cache.addAll(ASSETS); try { await cache.addAll(OPTIONAL_ASSETS); } catch {} }).then(() => self.skipWaiting())); });
-self.addEventListener("activate", (event) => { event.waitUntil((async () => { const keys = await caches.keys(); await Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE).map((key) => caches.delete(key))); await self.clients.claim(); const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true }); for (const client of windows) client.postMessage({ type: "ANJO_OFFLINE_CACHE_READY", ready: true, cache: CACHE }); })()); });
-self.addEventListener("message", (event) => { if (!event.data || event.data.type !== "ANJO_CHECK_OFFLINE_CACHE") return; const port = event.ports && event.ports[0]; if (!port) return; event.waitUntil((async () => { const cache = await caches.open(CACHE); const missing = []; for (const asset of [...ASSETS, ...OPTIONAL_ASSETS]) { const url = new URL(asset, self.registration.scope).href; if (!(await cache.match(url))) missing.push(asset); } port.postMessage({ type: "ANJO_OFFLINE_CACHE_STATUS", ready: missing.length === 0, cache: CACHE, missing }); })()); });
-self.addEventListener("fetch", (event) => { const request = event.request; if (request.method !== "GET") return; const url = new URL(request.url); if (url.origin !== self.location.origin) return; event.respondWith((async () => { const cache = await caches.open(CACHE); const cached = await cache.match(request); if (cached) return cached; try { const response = await fetch(request); if (response.ok && response.type !== "opaque") await cache.put(request, response.clone()); return response; } catch { if (request.mode === "navigate") return (await cache.match(OFFLINE_FALLBACK)) || Response.error(); return Response.error(); } })()); });
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Revalida os arquivos essenciais sem forçar um segundo download integral
+    // quando o navegador já acabou de receber a mesma página.
+    await Promise.all(CORE_URLS.map(async url => {
+      const response = await fetch(url, { cache: 'no-cache' });
+      if (!response || !response.ok) {
+        throw new Error('Recurso essencial indisponível: ' + url);
+      }
+      await cache.put(url, response);
+    }));
+    // A agenda já está incorporada ao HTML. O PDF é complementar.
+    try {
+      const pdf = new URL('fontes/agenda-oficial-2027.pdf', APP_BASE).href;
+      const response = await fetch(pdf, {cache:'no-cache', signal:AbortSignal.timeout(8000)});
+      if (response.ok && response.headers.get('content-type')?.includes('application/pdf')) await cache.put(pdf,response);
+    } catch (_) { /* Nova tentativa no primeiro acesso ao documento. */ }
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith('dom-orione-pwa-') && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const rootPath = new URL(ROOT_URL).pathname;
+  const indexPath = new URL(INDEX_URL).pathname;
+  const isAppNavigation = request.mode === 'navigate' &&
+    (url.pathname === rootPath || url.pathname === indexPath);
+
+  if (isAppNavigation) {
+    // Cache-first: a biblioteca instalada abre imediatamente, sem esperar a rede.
+    // A atualização do conteúdo é feita quando uma nova versão do Service Worker
+    // é publicada; registration.update() verifica essa versão em segundo plano.
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(INDEX_URL) || await cache.match(ROOT_URL);
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          try {
+            await cache.put(INDEX_URL, response.clone());
+            if (url.pathname === rootPath) await cache.put(ROOT_URL, response.clone());
+          } catch (_) {
+            // Falta de espaço não impede a leitura online.
+          }
+        }
+        return response;
+      } catch (_) {
+        const fallback = await cache.match(OFFLINE_URL);
+        return fallback || new Response('Biblioteca indisponível sem conexão.', {
+          status: 503,
+          headers: {'Content-Type':'text/plain; charset=utf-8'}
+        });
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const activeCache = await caches.open(CACHE_NAME);
+    const cached = await activeCache.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response && response.ok && response.type === 'basic') {
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        } catch (_) {
+          // Se o armazenamento estiver cheio, entrega a resposta da rede mesmo assim.
+        }
+      }
+      return response;
+    } catch (_) {
+      return new Response('Recurso indisponível sem conexão.', {
+        status: 503,
+        headers: {'Content-Type':'text/plain; charset=utf-8'}
+      });
+    }
+  })());
+});
