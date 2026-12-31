@@ -1,0 +1,13 @@
+ANJO CONSOLADOR — V20 • 31/12/2026
+
+Maná e Escudo Admirável abrem diretamente os índices com 21 e 39 entradas, respectivamente. O botão Hoje volta ao roteiro do Mês das Almas.
+A leitura e a busca agora aceitam referências sem texto. O Completório e a oração da noite foram unificados com seus registros mais completos. Os favoritos antigos são convertidos ao iniciar. A leitura dos dois registros substituídos recomeça na primeira etapa.
+A tradução do Dies irae foi revista nas páginas impressas 74 e 75 do Maná de 1965. Foram preservadas as formas históricas, inclusive “prescito” e “Pio Jesus!”. A nota de indulgências é histórica.
+Os dois livros em PDF passam a ser obrigatórios na instalação offline.
+
+Verificação local em Chromium com telas simuladas de 375 e 1366 px. Foram abertas 60 entradas com referência, 8 delas novamente sem rede, incluindo as quatro novidades da versão 19. Foram conferidos os dois PDFs em cache e a conversão de favoritos de teste. A revisão textual não abrangeu todo o acervo.
+Anjo Consolador V20 — GitHub Pages
+
+Extraia o ZIP. Envie o conteúdo da pasta extraída para a raiz de publicação, preservando os nomes dos arquivos, inclusive os dois PDFs. O index.html deve ficar na raiz. No GitHub Pages, se a publicação for por branch, use main e /(root).
+Após publicar, abra o aplicativo com internet, feche as abas antigas e reabra. Aguarde “Pronto para usar offline”. Confira Maná e Escudo Admirável. Evite limpar os dados do site para manter os favoritos.
+O JavaScript em uso é index-oracoes-20261206-devocionario.js. As versões antigas do repositório foram mantidas e não são carregadas pelo index.html.

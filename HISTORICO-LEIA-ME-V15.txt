@@ -1,0 +1,45 @@
+ANJO CONSOLADOR — DEVOCIONÁRIO (V15)
+
+CONTEÚDO
+- Preservado o acervo da versão v14 e todas as inclusões anteriores.
+- Nova aba Maná, correspondente à obra Maná ou alimento da alma devota, de Frei Ambrósio Johanning, O.F.M. (XXII edição, 1965).
+- Incluídas orações diárias, orações pelas almas, exercícios por São José, sufrágios, orações pelos agonizantes, orações aos arcanjos e acesso ao fac-símile.
+- Referências complementares adicionadas a orações já existentes, sem duplicação.
+- Nenhuma oração anterior foi removida.
+
+LEITURA E ORGANIZAÇÃO
+- Mantido o modo tradicional por etapas e o modo de oração completa.
+- Mantidas as abas horizontais individuais e o cabeçalho compacto.
+- A nova aba Maná aparece na faixa de navegação horizontal.
+
+FONTES E FIDELIDADE
+- As referências indicam a paginação impressa do livro.
+- O PDF original está incluído como alimento-almas-devotas.pdf.
+- A oração da manhã indicada como própria dos ministros da Igreja não foi incluída.
+- As partes próprias do sacerdote do Ordinário da Missa não foram copiadas.
+- Concessões de indulgências antigas são identificadas como históricas, não vigentes.
+- Consulte REFERENCIAS-MANA-ALIMENTO-DA-ALMA-DEVOTA-V15.txt para a lista das fontes e páginas.
+
+COMO USAR NO COMPUTADOR
+1. Extraia todo o conteúdo do ZIP para uma única pasta.
+2. Não mova nem renomeie arquivos individuais.
+3. Abra index.html.
+
+COMO ATUALIZAR O GITHUB PAGES
+1. Substitua os arquivos antigos pelos arquivos desta pasta, mantendo tudo na raiz do repositório.
+2. Aguarde a publicação do GitHub Pages e recarregue a página.
+3. Se um aparelho conservar a versão anterior, abra o site novamente com internet para atualizar o cache.
+
+OFFLINE E INSTALAÇÃO
+- A abertura local de index.html permite consultar as orações sem internet.
+- O PDF original está no pacote; na versão PWA, o fac-símile é armazenado no cache quando aberto pela primeira vez com conexão.
+- A instalação PWA e a preparação automática do cache offline dependem da versão publicada em HTTPS.
+
+
+ATUALIZAÇÃO V16 — 08/12/2026
+- Nova oração: Hora da Graça Universal — Nossa Senhora Rosa Mística, na seção Nossa Senhora.
+- Inclui 7 Ave-Marias, 3 Glórias ao Pai e atalho para o Salmo 50 já existente.
+- Atribuições de promessas ficam identificadas como conteúdo de devoção privada sem comprovação documental na imagem recebida.
+
+
+Atualização v17: corrigidos os atalhos do botão Novenas. As novenas das almas agora abrem na seção Almas; as entradas e os nove dias da novena de São José foram incluídos na navegação da seção São José.
