@@ -1,7 +1,0 @@
-Biblioteca Dom Orione • v144
-
-A raiz do site deve conter index.html, sw.js, os ícones, os manifestos e a pasta fontes com os seis documentos. Preserve .nojekyll. O endereço alternativo index-app.html encaminha para o mesmo leitor.
-
-Para a instalação, use HTTPS ou localhost. Abra primeiro com internet. Os textos e a agenda estão no HTML. A cópia local dos documentos complementares depende do acesso à rede e do espaço disponível. O PDF da agenda é opcional para a instalação.
-
-A v144 inclui a revisão linguística das Cartas 53 a 57. Consulte NOTAS-EDITORIAIS-V144.md.
