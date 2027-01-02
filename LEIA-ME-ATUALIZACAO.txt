@@ -1,0 +1,7 @@
+ANJO CONSOLADOR — v24 — 02/01/2027
+68 novos registros devocionais; 638 registros ao todo.
+Mantidos integralmente os 570 registros da v23, inclusive as orações pelas almas. Nenhum Ofício Parvo acrescentado.
+O Devoto Josephino (1935) é anexado como fac-símile consultável por páginas indicadas nos registros. Ortografia dos textos transcritos atualizada; as meditações de 31 dias de março e 12 dias 19 mensais são sínteses editoriais com fruto e jaculatória, quando consta na fonte. As orações das obras de língua espanhola foram traduzidas e identificadas.
+Os métodos históricos são devocionais, não substituem a liturgia vigente; opiniões piedosas são distinguidas de dogmas.
+
+ATUALIZAÇÃO GITHUB: descompacte Anjo-Consolador-v24-GitHub.zip e envie os arquivos internos para a raiz do repositório já atualizado à v23. Não envie o ZIP inteiro. O PDF novo tem 18.81 MB e todos os arquivos da atualização têm menos de 25 MB. Após o GitHub Pages atualizar, recarregue o app. Não apague arquivos antigos. O pacote Completo inclui a cópia integral do app para backup e pode conter mídias antigas grandes; por isso use o pacote GitHub para atualizar.
